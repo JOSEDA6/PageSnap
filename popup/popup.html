@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PageSnap</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <button id="btn-lang" class="lang-toggle" title="Switch Language">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+        </svg>
+        <span>EN</span>
+      </button>
+      <h1 class="logo">PageSnap</h1>
+    </header>
+
+    <!-- Main Menu -->
+    <div id="menu" class="section">
+      <button id="btn-full-page" class="btn btn-primary" aria-label="Capture full page screenshot">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <rect x="3" y="1" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="6" y1="5" x2="14" y2="5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="6" y1="8.5" x2="14" y2="8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="6" y1="12" x2="11" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M10 15l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span data-i18n="snapFullPage">Snap Full Page</span>
+        <small data-i18n="snapFullPageDesc">Capture entire page as one image</small>
+      </button>
+
+      <!-- Output Mode Toggle -->
+      <div id="output-mode" class="output-mode">
+        <span class="output-label" data-i18n="afterCapture">After capture:</span>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-output-mode">
+          <span class="toggle-track">
+            <span class="toggle-option left" data-i18n="modeCopy">Copy</span>
+            <span class="toggle-option right" data-i18n="modeDownload">Download</span>
+            <span class="toggle-thumb"></span>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Progress View -->
+    <div id="progress" class="section hidden">
+      <div class="progress-info">
+        <span id="progress-label" data-i18n="capturing">Capturing...</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <p id="progress-detail" class="progress-detail"></p>
+      <div class="progress-actions">
+        <button id="btn-end" class="btn btn-primary btn-progress-action" title="">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+            <path d="M4 12l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="endCapture">End</span>
+        </button>
+        <button id="btn-cancel" class="btn btn-secondary btn-progress-action" title="">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+            <line x1="5" y1="5" x2="15" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="15" y1="5" x2="5" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span data-i18n="cancelCapture">Cancel</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Error View -->
+    <div id="error" class="section hidden">
+      <p class="error-text" id="error-text"></p>
+      <button id="btn-retry" class="btn-small" data-i18n="tryAgain">Try Again</button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

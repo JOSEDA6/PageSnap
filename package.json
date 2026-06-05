@@ -1,0 +1,13 @@
+{
+  "name": "pagesnap",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Full-page screenshots for AI conversations",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "vitest": "^1.6.1"
+  }
+}
